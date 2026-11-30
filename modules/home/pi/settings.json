@@ -1,9 +1,15 @@
 {
-  "defaultModel": "hf:deepseek-ai/DeepSeek-V4.1-Flash-1017",
-  "defaultProvider": "synthetic",
-  "defaultThinkingLevel": "max",
+  "defaultModel": "claude-opus-5-5",
+  "defaultProvider": "anthropic",
+  "defaultThinkingLevel": "xhigh",
   "compaction": {
     "modelOverrides": {
+      "anthropic/claude-opus-5-5": {
+        "reserveTokens": 350000
+      },
+      "modelarts/deepseek-v4.1-flash-1017": {
+        "reserveTokens": 365568
+      },
       "synthetic/hf:deepseek-ai/DeepSeek-V4.1-Flash-1017": {
         "keepRecentTokens": 40000,
         "reserveTokens": 400000
