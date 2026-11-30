@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 
 {
   # Enable flakes
@@ -213,6 +213,24 @@
       alsa.support32Bit = true;
       pulse.enable = true;
       jack.enable = true;
+      # 1.6.6 recalcs the graph per link when a stream (re)starts, so a running
+      # graph (e.g. Ardour) xruns on every new stream such as a browser seek;
+      # fixed in 1.6.8. Built from source to stay on the channel's glibc, since
+      # the ALSA/JACK plugins load into stable apps.
+      package =
+        if lib.versionOlder pkgs.pipewire.version "1.6.11" then
+          pkgs.pipewire.overrideAttrs (_: rec {
+            version = "1.6.11";
+            src = pkgs.fetchFromGitLab {
+              domain = "gitlab.freedesktop.org";
+              owner = "pipewire";
+              repo = "pipewire";
+              tag = version;
+              hash = "sha256-QNEU3nPvn//TOoN984TlH6zT59HYTS4UDyzZW9/SgCQ=";
+            };
+          })
+        else
+          pkgs.pipewire;
     };
   };
 
