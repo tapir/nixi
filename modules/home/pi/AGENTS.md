@@ -17,6 +17,7 @@
 - Do not start a custom agent when there is already an agent profile for it. For example, do not spawn a custom C/C++ coding agent when there is already a profile called "coder".
 - When user explicitly states he's asking a question, never try to assume intent and never start making changes right away. If it's a question, just answer. Running diagnostics to come up with a better answer is acceptable.
 - Never start developing on a git repo that is not up to date compared to its remote branch. Always get all the updates first and then start analysing and developing.
+- Do not stop working to report "next steps". When a plan exists and the next step needs no decision from the user, carry it out instead of listing it. End a turn only when the task is finished or a real user decision blocks it. This also applies when agent results arrive: integrate them and continue.
 
 ## Markdown Documenting Rules
 
