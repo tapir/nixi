@@ -5,10 +5,16 @@
   "compaction": {
     "modelOverrides": {
       "anthropic/claude-opus-5-5": {
-        "reserveTokens": 350000
+        "keepRecentTokens": 50000,
+        "reserveTokens": 300000
+      },
+      "google-vertex/gemini-4-neon": {
+        "keepRecentTokens": 50000,
+        "reserveTokens": 300000
       },
       "modelarts/deepseek-v4.1-flash-1017": {
-        "reserveTokens": 365568
+        "keepRecentTokens": 50000,
+        "reserveTokens": 300000
       },
       "synthetic/hf:deepseek-ai/DeepSeek-V4.1-Flash-1017": {
         "keepRecentTokens": 40000,
