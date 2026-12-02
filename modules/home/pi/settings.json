@@ -2,26 +2,6 @@
   "defaultModel": "claude-opus-5-5",
   "defaultProvider": "anthropic",
   "defaultThinkingLevel": "xhigh",
-  "compaction": {
-    "modelOverrides": {
-      "anthropic/claude-opus-5-5": {
-        "keepRecentTokens": 50000,
-        "reserveTokens": 300000
-      },
-      "google-vertex/gemini-4-neon": {
-        "keepRecentTokens": 50000,
-        "reserveTokens": 300000
-      },
-      "modelarts/deepseek-v4.1-flash-1017": {
-        "keepRecentTokens": 50000,
-        "reserveTokens": 300000
-      },
-      "synthetic/hf:deepseek-ai/DeepSeek-V4.1-Flash-1017": {
-        "keepRecentTokens": 40000,
-        "reserveTokens": 400000
-      }
-    }
-  },
   "packages": [
     "npm:pi-web-access",
     "npm:pi-agents",
@@ -31,7 +11,8 @@
     "npm:@dietrichgebert/ponytail",
     "npm:pi-chrome",
     "npm:pi-caveman",
-    "npm:@llblab/pi-telegram"
+    "npm:@llblab/pi-telegram",
+    "npm:pi-voluntary-compaction"
   ],
   "quietStartup": true,
   "theme": "dark"
