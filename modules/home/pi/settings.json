@@ -2,6 +2,9 @@
   "defaultModel": "claude-opus-5-5",
   "defaultProvider": "anthropic",
   "defaultThinkingLevel": "xhigh",
+  "compaction": {
+    "enabled": false
+  },
   "packages": [
     "npm:pi-web-access",
     "npm:pi-agents",
