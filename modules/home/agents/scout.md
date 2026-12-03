@@ -1,7 +1,7 @@
 ---
 name: scout
 description: "Read-only legwork for another agent: find where a symbol, config, or behavior lives, map a module's dependencies, scan for callers, and summarize a subsystem. Reports paths and line numbers, never edits code."
-model: modelarts/deepseek-v4.1-flash-1017
+model: synthetic/hf:deepseek-ai/DeepSeek-V4.1-Flash-1017
 thinking: high
 tools: read, bash, grep, find, ls, codemode
 skills: []

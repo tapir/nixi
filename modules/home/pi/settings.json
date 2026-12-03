@@ -1,7 +1,7 @@
 {
-  "defaultModel": "claude-opus-5-5",
-  "defaultProvider": "anthropic",
-  "defaultThinkingLevel": "xhigh",
+  "defaultModel": "kimi-k3.1-pro",
+  "defaultProvider": "opencode-go",
+  "defaultThinkingLevel": "high",
   "compaction": {
     "enabled": false
   },
