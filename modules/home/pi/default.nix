@@ -42,6 +42,9 @@ let
   codegraphJson = pkgs.writeText "pi-codegraph-enhanced.json" (
     builtins.toJSON (builtins.fromJSON (builtins.readFile ./pi-codegraph-enhanced.json))
   );
+  blackholeJson = pkgs.writeText "pi-blackhole-config.json" (
+    builtins.toJSON (builtins.fromJSON (builtins.readFile ./pi-blackhole/pi-blackhole-config.json))
+  );
 in
 {
   home.file.".config/pi/AGENTS.md".source = ./AGENTS.md;
@@ -72,7 +75,7 @@ in
       if [ -e "$target" ] && [ "$(readlink "$stamp" 2>/dev/null)" = "$src" ]; then
         return 0
       fi
-      run mkdir $VERBOSE_ARG -p "$(dirname "$stamp")"
+      run mkdir $VERBOSE_ARG -p "$(dirname "$stamp")" "$(dirname "$target")"
       run cp $VERBOSE_ARG -f "$src" "$target"
       run chmod $VERBOSE_ARG "$mode" "$target"
       run ln $VERBOSE_ARG -sfn "$src" "$stamp"
@@ -81,6 +84,7 @@ in
     piSeedConfig ${settingsJson} "$HOME/.config/pi/settings.json" 644
     piSeedConfig ${trustJson} "$HOME/.config/pi/trust.json" 600
     piSeedConfig ${codegraphJson} "$HOME/.config/pi/pi-codegraph-enhanced.json" 600
+    piSeedConfig ${blackholeJson} "$HOME/.config/pi/pi-blackhole/pi-blackhole-config.json" 600
 
     # Seed-only: the live file carries real API keys, the repo payload only
     # placeholders — clobbering would break web search.
