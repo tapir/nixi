@@ -13,9 +13,8 @@
     "npm:pi-rtk-optimizer",
     "npm:@dietrichgebert/ponytail",
     "npm:pi-chrome",
-    "npm:pi-caveman",
     "npm:@llblab/pi-telegram",
-    "npm:pi-voluntary-compaction"
+    "npm:pi-blackhole"
   ],
   "quietStartup": true,
   "theme": "dark"

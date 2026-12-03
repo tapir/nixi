@@ -42,9 +42,6 @@ let
   codegraphJson = pkgs.writeText "pi-codegraph-enhanced.json" (
     builtins.toJSON (builtins.fromJSON (builtins.readFile ./pi-codegraph-enhanced.json))
   );
-  cavemanJson = pkgs.writeText "caveman.json" (
-    builtins.toJSON (builtins.fromJSON (builtins.readFile ./caveman.json))
-  );
 in
 {
   home.file.".config/pi/AGENTS.md".source = ./AGENTS.md;
@@ -84,7 +81,6 @@ in
     piSeedConfig ${settingsJson} "$HOME/.config/pi/settings.json" 644
     piSeedConfig ${trustJson} "$HOME/.config/pi/trust.json" 600
     piSeedConfig ${codegraphJson} "$HOME/.config/pi/pi-codegraph-enhanced.json" 600
-    piSeedConfig ${cavemanJson} "$HOME/.config/pi/caveman.json" 600
 
     # Seed-only: the live file carries real API keys, the repo payload only
     # placeholders — clobbering would break web search.
@@ -104,7 +100,7 @@ in
   # Also setting sessionVariables is highly recommended so it applies
   # globally to non-bash sessions (like Wayland/X11 environments)
   home.sessionVariables = {
-    PONYTAIL_DEFAULT_MODE = "ultra";
+    PONYTAIL_DEFAULT_MODE = "full";
     PI_CODING_AGENT_DIR = "$HOME/.config/pi";
   };
 }

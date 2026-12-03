@@ -9,20 +9,21 @@
 
 ## General Rules
 
-- Always use "timeout" for executions eliminate calls getting stuck.
+- Always use "timeout" for executions to eliminate calls getting stuck.
 - When doing a git commit do not include a prefix on the description (no "frontend:" or "chore:"), just make it a plain english phrase. Start with uppercase letter. Always explain the git commit in the body.
 - Always make sure all warnings and errors are solved before finalizing a task.
-- Always use the defined agents whenever possible. For example: coder, scout etc...
-- If you need a "durable" session -a session that would survive crashes- you can also spawn your own agents to do arbitrary tasks. However, you're *not* allowed to choose just any LLM model. The custom agent you spwan should always inherit your own model or the models of the predefined agent profiles. You can specify the thinking/reasoning effort as you wish.
-- Do not start a custom agent when there is already an agent profile for it. For example, do not spawn a custom C/C++ coding agent when there is already a profile called "coder".
-- When user explicitly states he's asking a question, never try to assume intent and never start making changes right away. If it's a question, just answer. Running diagnostics to come up with a better answer is acceptable.
-- Never start developing on a git repo that is not up to date compared to its remote branch. Always get all the updates first and then start analysing and developing.
+- Always use the pre-defined agents whenever possible. For example: coder, scout etc...
+- You can also define your own agents to do arbitrary tasks. However, you're *not* allowed to choose just any LLM model. The custom agent you spwan should always inherit your own model or the models of the predefined agent profiles. You can specify the thinking/reasoning effort as you wish.
+- Do not start a custom agent when there is already an agent profile for it. For example, do not spawn a custom C/C++ coding agent when there is already a profile called "coder-c" or "coder-cpp".
+- When user explicitly states he's asking a question, never try to assume intent and never start making changes right away. If it's a question, answer first before doing any changes. Running diagnostics to come up with a better answer is acceptable.
+- Never start developing on a git repo that is not up to date compared to its remote branch. Always fetch all the updates first and then start analysing and developing.
 - Do not stop working to report "next steps". When a plan exists and the next step needs no decision from the user, carry it out instead of listing it. End a turn only when the task is finished or a real user decision blocks it. This also applies when agent results arrive: integrate them and continue.
+- Always be very concise when giving your answer to the user.
 
 ## Markdown Documenting Rules
 
 - When documenting a project never use the *.md file as a changelog. Always keep the *.md file up-to-date with latest changes and do not log the project's history. *.md file should always represent the latest status of the project and nothing else.
-- Keep documentation concise.
+- Keep documentation concise and try to adhere to a flat structure whenever possible instead of nested sections.
 
 ## Code Commenting Rules
 
