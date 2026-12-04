@@ -3,9 +3,9 @@
 {
   gtk.gtk4.extraCss = ''
     vte-terminal.padded {
-      padding-left: 12px;
-      padding-right: 12px;
-      padding-bottom: 12px;
+      padding-left: 18px;
+      padding-right: 18px;
+      padding-bottom: 18px;
     }
   '';
 
