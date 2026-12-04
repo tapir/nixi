@@ -19,7 +19,8 @@
     "npm:pi-blackhole",
     "npm:pi-background",
     "npm:pi-polish",
-    "npm:pi-context-bar"
+    "npm:pi-context-bar",
+    "npm:pi-collapse-tools"
   ],
   "quietStartup": true,
   "hideThinkingBlock": true,
