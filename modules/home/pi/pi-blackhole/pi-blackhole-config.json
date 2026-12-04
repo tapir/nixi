@@ -6,38 +6,38 @@
   "compactionSummaryMode": "default",
   "skipForProviders": [],
   "observerModel": {
-    "provider": "opencode-go",
-    "id": "claude-haiku-5-5",
-    "thinking": "low"
+    "provider": "openai-codex",
+    "id": "gpt-6-luna",
+    "thinking": "medium"
   },
   "observerFallbackModels": [
     {
       "provider": "opencode-go",
-      "id": "qwen3.8-flash",
+      "id": "claude-haiku-5-5",
       "thinking": "low"
     }
   ],
   "reflectorModel": {
-    "provider": "opencode-go",
-    "id": "claude-haiku-5-5",
-    "thinking": "low"
+    "provider": "openai-codex",
+    "id": "gpt-6-luna",
+    "thinking": "medium"
   },
   "reflectorFallbackModels": [
     {
       "provider": "opencode-go",
-      "id": "qwen3.8-flash",
+      "id": "claude-haiku-5-5",
       "thinking": "low"
     }
   ],
   "dropperModel": {
-    "provider": "opencode-go",
-    "id": "claude-haiku-5-5",
-    "thinking": "low"
+    "provider": "openai-codex",
+    "id": "gpt-6-luna",
+    "thinking": "medium"
   },
   "dropperFallbackModels": [
     {
       "provider": "opencode-go",
-      "id": "qwen3.8-flash",
+      "id": "claude-haiku-5-5",
       "thinking": "low"
     }
   ],

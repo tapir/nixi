@@ -1,9 +1,11 @@
 {
-  "defaultModel": "kimi-k3.1-pro",
-  "defaultProvider": "opencode-go",
-  "defaultThinkingLevel": "high",
+  "defaultModel": "gpt-6.2-sol",
+  "defaultProvider": "openai-codex",
+  "defaultThinkingLevel": "xhigh",
   "compaction": {
-    "enabled": false
+    "enabled": true,
+    "reserveTokens": 131072,
+    "keepRecentTokens": 65536
   },
   "packages": [
     "npm:pi-web-access",
