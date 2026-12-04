@@ -1,6 +1,14 @@
 { ... }:
 
 {
+  gtk.gtk4.extraCss = ''
+    vte-terminal.padded {
+      padding-left: 12px;
+      padding-right: 12px;
+      padding-bottom: 12px;
+    }
+  '';
+
   dconf.settings = {
     "org/gnome/mutter" = {
       workspaces-only-on-primary = false;

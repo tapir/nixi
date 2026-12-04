@@ -16,8 +16,12 @@
     "npm:@dietrichgebert/ponytail",
     "npm:pi-chrome",
     "npm:@llblab/pi-telegram",
-    "npm:pi-blackhole"
+    "npm:pi-blackhole",
+    "npm:pi-background",
+    "npm:pi-polish",
+    "npm:pi-context-bar"
   ],
   "quietStartup": true,
+  "hideThinkingBlock": true,
   "theme": "dark"
 }
