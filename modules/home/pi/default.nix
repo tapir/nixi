@@ -14,8 +14,7 @@
 # nix strings. builtins.fromJSON validates them at eval time: a typo fails
 # `nixswitch`, never activation.
 #
-# AGENTS.md is the exception: pi never rewrites it, so it is a read-only
-# store symlink and this module is its only source of truth.
+# Pi never rewrites AGENTS.md, so it can link directly to the fetched file.
 #
 # auth.json is deliberately not seeded: it holds API keys. A fresh machine
 # authenticates through pi itself. web-search.json holds machine-local API
@@ -29,6 +28,11 @@
 { config, pkgs, ... }:
 
 let
+  agentBro = builtins.fetchGit {
+    url = "https://github.com/tapir/agent-bro";
+    shallow = true;
+  };
+
   # Validated at eval time, re-serialized into the store for seeding.
   settingsJson = pkgs.writeText "pi-settings.json" (
     builtins.toJSON (builtins.fromJSON (builtins.readFile ./settings.json))
@@ -47,15 +51,7 @@ let
   );
 in
 {
-  home.file.".config/pi/AGENTS.md".source = ./AGENTS.md;
-
-  # One-shot: drop the file the old seeding left behind, home-manager refuses
-  # to clobber a real file with a symlink.
-  home.activation.piUnseedAgentsMd = config.lib.dag.entryBefore [ "writeBoundary" ] ''
-    if [ -e "$HOME/.config/pi/AGENTS.md" ] && [ ! -L "$HOME/.config/pi/AGENTS.md" ]; then
-      run rm $VERBOSE_ARG -f "$HOME/.config/pi/AGENTS.md"
-    fi
-  '';
+  home.file.".config/pi/AGENTS.md".source = "${agentBro}/AGENTS.md";
 
   # Seed pi config files only when absent; live files belong to pi/the user.
   home.activation.piSeedConfigs = config.lib.dag.entryAfter [ "writeBoundary" ] ''

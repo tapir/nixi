@@ -3,8 +3,8 @@
 # natively; skills are plain data so nix symlinks are safe.
 #
 # Unpinned fetchGit tracks each repo's default branch, so every rebuild
-# picks up the latest — which pure evaluation refuses. The nixswitch /
-# nixboot aliases pass --impure for this reason; flake inputs stay locked.
+# can pick up updates. The nixswitch / nixboot aliases pass --impure
+# --refresh to bypass Nix's fetch cache; flake inputs stay locked.
 
 { config, lib, ... }:
 
