@@ -2,6 +2,7 @@
   "defaultModel": "gpt-6.2-sol",
   "defaultProvider": "openai-codex",
   "defaultThinkingLevel": "xhigh",
+  "defaultTools": ["+codemode"],
   "compaction": {
     "enabled": true,
     "reserveTokens": 131072,
