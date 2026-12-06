@@ -23,6 +23,9 @@
     "npm:pi-context-bar",
     "npm:pi-collapse-tools"
   ],
+  "piAgents": {
+    "maxWorkingAgents": 4
+  },
   "quietStartup": true,
   "hideThinkingBlock": true,
   "theme": "dark"
