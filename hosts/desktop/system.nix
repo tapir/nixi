@@ -17,7 +17,6 @@
     ../../modules/fiio.nix
     ../../modules/audio-desktop.nix
     ../../modules/stm32-dfu.nix
-    ../../modules/remote-desktop.nix
     ../../modules/epomaker-th80v2.nix
   ];
 
@@ -26,8 +25,9 @@
   networking.hostName = "nixcosh-desktop";
 
   # Minipc specific packages
-  # environment.systemPackages = with pkgs; [
-  # ];
+  environment.systemPackages = with pkgs; [
+    rustdesk
+  ];
 
   # Desktop specific flatpaks
   services.flatpak = {
