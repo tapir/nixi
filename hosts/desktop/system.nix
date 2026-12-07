@@ -1,5 +1,8 @@
 { pkgs, home-manager, ... }:
 
+let
+  lanSubnet = "10.88.77.0/24";
+in
 {
   imports = [
     ./hardware-configuration.nix
@@ -24,9 +27,26 @@
   home-manager.users.cosku = import ./home.nix;
   networking.hostName = "nixcosh-desktop";
 
+  services.openssh = {
+    enable = true;
+    openFirewall = false;
+    listenAddresses = [ { addr = "0.0.0.0"; } ];
+    settings = {
+      AllowUsers = [ "cosku@${lanSubnet}" ];
+      AuthenticationMethods = "password";
+      PasswordAuthentication = true;
+      KbdInteractiveAuthentication = false;
+      PermitRootLogin = "no";
+    };
+  };
+  networking.firewall.extraCommands = ''
+    iptables -w -A nixos-fw -i eno1 -s ${lanSubnet} -p tcp --dport 22 -j nixos-fw-accept
+  '';
+
   # Minipc specific packages
   environment.systemPackages = with pkgs; [
     rustdesk
+    tmux
   ];
 
   # Desktop specific flatpaks
