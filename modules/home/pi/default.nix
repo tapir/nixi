@@ -55,10 +55,10 @@ in
         ./instructions/environment.md
         ./instructions/general.md
         ./instructions/subagents.md
-        ./instructions/style.md
         ./instructions/markdown.md
         ./instructions/comment.md
         ./instructions/git.md
+        ./instructions/style.md
       ]
     + "\n";
 
