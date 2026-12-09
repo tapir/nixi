@@ -14,8 +14,6 @@
 # nix strings. builtins.fromJSON validates them at eval time: a typo fails
 # `nixswitch`, never activation.
 #
-# Pi never rewrites AGENTS.md, so it can link directly to the fetched file.
-#
 # auth.json is deliberately not seeded: it holds API keys. A fresh machine
 # authenticates through pi itself. web-search.json holds machine-local API
 # keys too (the repo payload carries placeholders), so it is seed-only and
@@ -25,14 +23,14 @@
 # stamp) and re-run home-manager switch, e.g.:
 #   rm ~/.config/pi/settings.json && nixswitch
 
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
-  agentBro = builtins.fetchGit {
-    url = "https://github.com/tapir/agent-bro";
-    shallow = true;
-  };
-
   # Validated at eval time, re-serialized into the store for seeding.
   settingsJson = pkgs.writeText "pi-settings.json" (
     builtins.toJSON (builtins.fromJSON (builtins.readFile ./settings.json))
@@ -51,7 +49,18 @@ let
   );
 in
 {
-  home.file.".config/pi/AGENTS.md".source = "${agentBro}/AGENTS.md";
+  home.file.".config/pi/AGENTS.md".text =
+    lib.concatMapStringsSep "\n\n" (path: lib.strings.trimWith { end = true; } (builtins.readFile path))
+      [
+        ./instructions/environment.md
+        ./instructions/general.md
+        ./instructions/subagents.md
+        ./instructions/style.md
+        ./instructions/markdown.md
+        ./instructions/comment.md
+        ./instructions/git.md
+      ]
+    + "\n";
 
   # Seed pi config files only when absent; live files belong to pi/the user.
   home.activation.piSeedConfigs = config.lib.dag.entryAfter [ "writeBoundary" ] ''
