@@ -2,7 +2,9 @@
   "defaultModel": "gpt-6.2-sol",
   "defaultProvider": "openai-codex",
   "defaultThinkingLevel": "xhigh",
-  "defaultTools": ["+codemode"],
+  "defaultTools": [
+    "+codemode"
+  ],
   "compaction": {
     "enabled": true,
     "reserveTokens": 131072,
@@ -16,7 +18,6 @@
     "npm:pi-rtk-optimizer",
     "npm:@dietrichgebert/ponytail",
     "npm:pi-chrome",
-    "npm:@llblab/pi-telegram",
     "npm:pi-blackhole",
     "npm:pi-background",
     "npm:pi-polish",
