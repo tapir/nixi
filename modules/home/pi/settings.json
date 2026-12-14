@@ -15,6 +15,7 @@
     "npm:pi-agents",
     "npm:@estebanforge/pi-codegraph-enhanced",
     "npm:@juicesharp/rpiv-ask-user-question",
+    "npm:@juicesharp/rpiv-todo",
     "npm:pi-rtk-optimizer",
     "npm:@dietrichgebert/ponytail",
     "npm:pi-chrome",
