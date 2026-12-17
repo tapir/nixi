@@ -11,4 +11,4 @@
 - When doing a git commit do not include a prefix on the description: no "frontend:" or "chore:", just make it a plain English phrase.
 - Always explain the git commit in the body.
 - Both for the description and the body text, always start with an uppercase letter.
-- Never use em dashes.
+- Never use HTTPS for git repos. Only use SSH.
