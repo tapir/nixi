@@ -44,18 +44,18 @@ in
   '';
 
   # Minipc specific packages
-  environment.systemPackages = with pkgs; [
-    rustdesk
-    tmux
-  ];
+  # environment.systemPackages = with pkgs; [
+  #   rustdesk
+  #   tmux
+  # ];
 
   # Desktop specific flatpaks
   services.flatpak = {
     packages = [
+      "org.ardour.Ardour"
       "com.discordapp.Discord"
       "org.blender.Blender"
       "org.kicad.KiCad"
-      "org.godotengine.Godot"
       "com.orcaslicer.OrcaSlicer"
     ];
   };
