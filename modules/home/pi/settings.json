@@ -23,7 +23,8 @@
     "npm:pi-background",
     "npm:pi-polish",
     "npm:pi-context-bar",
-    "npm:pi-collapse-tools"
+    "npm:pi-collapse-tools",
+    "git:github.com/huggingface/oppi"
   ],
   "piAgents": {
     "maxWorkingAgents": 4
