@@ -2,7 +2,7 @@
 
 - At the start of any task that reads or changes code/docs in a git repo, do this:
     * Run `git fetch --all --prune`. If it fails (offline, no credentials, no remote), continue the task and say so once.
-    * If the working tree is dirty (`git status --porcelain` is non-empty), the branch has no upstream, or HEAD is detached, do not pull. Stop and report the state.
+    * If the working tree is dirty (`git status --porcelain` is non-empty) or HEAD is detached, do not pull. Stop and report the state.
     * If HEAD is an ancestor of `@{u}` and strictly behind it, fast-forward: `git merge --ff-only @{u}`. Report the new commit.
     * If the branch has diverged (ahead and behind), do not pull, merge, or rebase. Stop and ask the user.
     * Skip all of this for questions that only need explanations that don't require reading or changing code/docs.
