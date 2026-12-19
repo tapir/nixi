@@ -47,6 +47,9 @@ let
   blackholeJson = pkgs.writeText "pi-blackhole-config.json" (
     builtins.toJSON (builtins.fromJSON (builtins.readFile ./pi-blackhole/pi-blackhole-config.json))
   );
+  ponytailJson = pkgs.writeText "ponytail-config.json" (
+    builtins.toJSON (builtins.fromJSON (builtins.readFile ./ponytail-config.json))
+  );
 in
 {
   home.file.".config/pi/AGENTS.md".text =
@@ -62,7 +65,6 @@ in
       ]
     + "\n";
 
-  # Seed pi config files only when absent; live files belong to pi/the user.
   home.activation.piSeedConfigs = config.lib.dag.entryAfter [ "writeBoundary" ] ''
     # Keep a legacy symlink for any hardcoded extensions expecting ~/.pi
     run mkdir $VERBOSE_ARG -p "$HOME/.config/pi"
@@ -90,6 +92,7 @@ in
     piSeedConfig ${trustJson} "$HOME/.config/pi/trust.json" 600
     piSeedConfig ${codegraphJson} "$HOME/.config/pi/pi-codegraph-enhanced.json" 600
     piSeedConfig ${blackholeJson} "$HOME/.config/pi/pi-blackhole/pi-blackhole-config.json" 600
+    piSeedConfig ${ponytailJson} "${config.xdg.configHome}/ponytail/config.json" 644
 
     # Seed-only: the live file carries real API keys, the repo payload only
     # placeholders — clobbering would break web search.
@@ -106,10 +109,5 @@ in
     '';
   };
 
-  # Also setting sessionVariables is highly recommended so it applies
-  # globally to non-bash sessions (like Wayland/X11 environments)
-  home.sessionVariables = {
-    PONYTAIL_DEFAULT_MODE = "ultra";
-    PI_CODING_AGENT_DIR = "$HOME/.config/pi";
-  };
+  home.sessionVariables.PI_CODING_AGENT_DIR = "$HOME/.config/pi";
 }

@@ -67,6 +67,6 @@
   "memory": true,
   "subagentMemory": "off",
   "debugLog": false,
-  "statusBar": true,
+  "statusBar": false,
   "showWorkerNotifications": true
 }
