@@ -7,7 +7,7 @@
     * If the branch has diverged (ahead and behind), do not pull, merge, or rebase. Stop and ask the user.
     * Skip all of this for questions that only need explanations that don't require reading or changing code/docs.
 - If the current folder is not a git repository, do not initialize one without asking user first.
-- Do not commit, push or merge without explicit confirmation from the user. Ask user if you're starting a new task on top of uncommited changes.
+- Do not push or merge without explicit confirmation from the user. However, if you're starting a new task and there are uncommited changes, you can commit them.
 - When doing a git commit do not include a prefix on the description: no "frontend:" or "chore:", just make it a plain English phrase.
 - Always explain the git commit in the body.
 - Both for the description and the body text, always start with an uppercase letter.
