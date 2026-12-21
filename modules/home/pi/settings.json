@@ -23,7 +23,8 @@
     "npm:pi-background",
     "npm:pi-polish",
     "npm:pi-context-bar",
-    "git:github.com/huggingface/oppi"
+    "git:github.com/huggingface/oppi",
+    "git:github.com/monotykamary/pi-double-esc@main"
   ],
   "piAgents": {
     "maxWorkingAgents": 4
