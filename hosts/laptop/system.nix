@@ -19,7 +19,12 @@
   system.stateVersion = "26.05";
   home-manager.users.cosku = import ./home.nix;
   networking.hostName = "nixcosh-laptop";
-  services.tailscale.enable = true;
+
+  services.tailscale = {
+    enable = true;
+    useRoutingFeatures = "client";
+    extraSetFlags = [ "--accept-routes=true" ];
+  };
 
   # Laptop specific nix packages
   environment.systemPackages = with pkgs; [
