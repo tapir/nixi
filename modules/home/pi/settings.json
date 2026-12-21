@@ -31,6 +31,6 @@
     "maxWorkingAgents": 4
   },
   "quietStartup": true,
-  "hideThinkingBlock": true,
+  "hideThinkingBlock": false,
   "theme": "dark"
 }
