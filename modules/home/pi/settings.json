@@ -23,6 +23,7 @@
     "npm:pi-background",
     "npm:pi-polish",
     "npm:pi-context-bar",
+    "npm:pi-quiet-tool-calls",
     "git:github.com/huggingface/oppi",
     "git:github.com/monotykamary/pi-double-esc@main"
   ],
