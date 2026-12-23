@@ -45,8 +45,6 @@ in
   };
   networking.firewall.extraCommands = ''
     iptables -w -A nixos-fw -i eno1 -s ${lanSubnet} -p tcp --dport 22 -j nixos-fw-accept
-    # tailnet clients arrive through the router's subnet route
-    iptables -w -A nixos-fw -i eno1 -s ${tailscaleSubnet} -p tcp --dport 22 -j nixos-fw-accept
   '';
 
   # Minipc specific packages
