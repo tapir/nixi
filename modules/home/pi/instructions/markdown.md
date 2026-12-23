@@ -7,3 +7,4 @@
 - Use multiple `*.md` files for different folders/sections.
 - Every commit doesn't automatically mean a change in `*.md` files. Ask yourself: "If I don't note this information down, will the codebase speak for itself?" If the answer is yes, don't note it down.
 - Never use em dashes.
+- AGENTS.md is not a place for you to put "test results" in. AGENTS.md is not a place for you to put any kind of log for any kind of output. AGENTS.md is only used to document the project and its details.
