@@ -2,6 +2,7 @@
 
 let
   lanSubnet = "10.88.77.0/24";
+  tailscaleSubnet = "100.64.0.0/10";
 in
 {
   imports = [
@@ -32,7 +33,10 @@ in
     openFirewall = false;
     listenAddresses = [ { addr = "0.0.0.0"; } ];
     settings = {
-      AllowUsers = [ "cosku@${lanSubnet}" ];
+      AllowUsers = [
+        "cosku@${lanSubnet}"
+        "cosku@${tailscaleSubnet}"
+      ];
       AuthenticationMethods = "password";
       PasswordAuthentication = true;
       KbdInteractiveAuthentication = false;
@@ -41,6 +45,8 @@ in
   };
   networking.firewall.extraCommands = ''
     iptables -w -A nixos-fw -i eno1 -s ${lanSubnet} -p tcp --dport 22 -j nixos-fw-accept
+    # tailnet clients arrive through the router's subnet route
+    iptables -w -A nixos-fw -i eno1 -s ${tailscaleSubnet} -p tcp --dport 22 -j nixos-fw-accept
   '';
 
   # Minipc specific packages

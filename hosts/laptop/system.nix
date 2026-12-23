@@ -2,6 +2,7 @@
 
 let
   lanSubnet = "10.88.77.0/24";
+  tailscaleSubnet = "100.64.0.0/10";
 in
 {
   imports = [
@@ -28,7 +29,10 @@ in
     openFirewall = false;
     listenAddresses = [ { addr = "0.0.0.0"; } ];
     settings = {
-      AllowUsers = [ "cosku@${lanSubnet}" ];
+      AllowUsers = [
+        "cosku@${lanSubnet}"
+        "cosku@${tailscaleSubnet}"
+      ];
       AuthenticationMethods = "password";
       PasswordAuthentication = true;
       KbdInteractiveAuthentication = false;
