@@ -47,6 +47,12 @@ in
     iptables -w -A nixos-fw -i eno1 -s ${lanSubnet} -p tcp --dport 22 -j nixos-fw-accept
   '';
 
+  services.tailscale = {
+    enable = true;
+    # On the router's LAN already: accepting its subnet route would detour LAN traffic through the tunnel.
+    extraSetFlags = [ "--accept-routes=false" ];
+  };
+
   # Minipc specific packages
   # environment.systemPackages = with pkgs; [
   #   rustdesk
