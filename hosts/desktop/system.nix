@@ -20,6 +20,7 @@ in
     ../../modules/openvpn.nix
     ../../modules/fiio.nix
     ../../modules/audio-desktop.nix
+    ../../modules/ardour.nix
     ../../modules/stm32-dfu.nix
     ../../modules/epomaker-th80v2.nix
   ];
@@ -61,7 +62,6 @@ in
   # Desktop specific flatpaks
   services.flatpak = {
     packages = [
-      "org.ardour.Ardour"
       "com.discordapp.Discord"
       "org.blender.Blender"
       "org.kicad.KiCad"

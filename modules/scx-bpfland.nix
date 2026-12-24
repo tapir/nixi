@@ -2,12 +2,16 @@
 
 {
   # Scheduler for game performance
-  services.scx = {
+  services.scx-loader = {
     enable = true;
-    scheduler = "scx_bpfland";
-    extraArgs = [
-      "-m performance"
-      "-w"
-    ];
+    config = {
+      default_sched = "scx_bpfland";
+      default_mode = "Auto";
+      scheds.scx_bpfland.auto_mode = [
+        "-m"
+        "performance"
+        "-w"
+      ];
+    };
   };
 }

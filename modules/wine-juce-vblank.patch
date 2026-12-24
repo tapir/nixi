@@ -1,0 +1,63 @@
+From 0235d6d5dea7834d40080d53621edafa03d538a4 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sun, 1 Nov 2026 00:29:54 +0100
+Subject: [PATCH] dxgi: Emulate IDXGIOutput::WaitForVBlank() from the display
+ refresh rate.
+
+Sleep until the next refresh period boundary and return S_OK instead of
+E_NOTIMPL.
+
+JUCE 8 drives repaints from a thread that waits on WaitForVBlank(). With
+the stub, closing a plugin editor could hang the host.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ dlls/dxgi/output.c | 28 ++++++++++++++++++++++++----
+ 1 file changed, 24 insertions(+), 4 deletions(-)
+
+diff --git a/dlls/dxgi/output.c b/dlls/dxgi/output.c
+index e828ed0d..bddd5499 100644
+--- a/dlls/dxgi/output.c
++++ b/dlls/dxgi/output.c
+@@ -363,14 +363,34 @@ static HRESULT STDMETHODCALLTYPE dxgi_output_FindClosestMatchingMode(IDXGIOutput
+ 
+ static HRESULT STDMETHODCALLTYPE dxgi_output_WaitForVBlank(IDXGIOutput6 *iface)
+ {
+-    static BOOL once = FALSE;
++    struct dxgi_output *output = impl_from_IDXGIOutput6(iface);
++    struct wined3d_display_mode mode;
++    static LARGE_INTEGER freq;
++    unsigned int refresh_rate = 60;
++    LONGLONG period, remaining;
++    LARGE_INTEGER now;
++    static BOOL once;
+ 
+     if (!once++)
+-        FIXME("iface %p stub!\n", iface);
++        FIXME("iface %p, emulating vertical blank from the refresh rate.\n", iface);
+     else
+-        TRACE("iface %p stub!\n", iface);
++        TRACE("iface %p.\n", iface);
+ 
+-    return E_NOTIMPL;
++    /* No vblank events; wait for the next refresh period boundary. */
++    wined3d_mutex_lock();
++    if (SUCCEEDED(wined3d_output_get_display_mode(output->wined3d_output, &mode, NULL))
++            && mode.refresh_rate)
++        refresh_rate = mode.refresh_rate;
++    wined3d_mutex_unlock();
++
++    if (!freq.QuadPart)
++        QueryPerformanceFrequency(&freq);
++    QueryPerformanceCounter(&now);
++    period = freq.QuadPart / refresh_rate;
++    remaining = period - now.QuadPart % period;
++    Sleep(max(1, (DWORD)((remaining * 1000 + freq.QuadPart - 1) / freq.QuadPart)));
++
++    return S_OK;
+ }
+ 
+ static HRESULT STDMETHODCALLTYPE dxgi_output_TakeOwnership(IDXGIOutput6 *iface, IUnknown *device, BOOL exclusive)
+-- 
+2.56.0
+

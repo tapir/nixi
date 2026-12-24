@@ -1,14 +1,11 @@
 { pkgs, ... }:
 
 {
+  fonts.packages = [ pkgs.iosevka ];
+
   services.kmscon = {
     enable = true;
     useXkbConfig = true;
-    fonts = [
-      {
-        name = "Iosevka Extended";
-        package = pkgs.iosevka;
-      }
-    ];
+    config.font-name = "Iosevka Extended";
   };
 }
