@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 {
   # Enable flakes
@@ -127,6 +127,17 @@
     enable = true;
     update.onActivation = true;
 
+    remotes = lib.mkOptionDefault [
+      {
+        name = "luminus";
+        location = "https://flatpak.luminusos.org/stable/luminus-stable.flatpakrepo";
+      }
+      {
+        name = "alt-hub-community";
+        location = "https://alt-hub.altlinux.team/doc/repos/alt-hub-community.flatpakrepo";
+      }
+    ];
+
     packages = [
       "io.github.kolunmi.Bazaar"
       "com.github.tchx84.Flatseal"
@@ -144,6 +155,14 @@
       "org.gtk.Gtk3theme.adw-gtk3"
       "org.gtk.Gtk3theme.adw-gtk3-dark"
       "ca.desrt.dconf-editor"
+      {
+        appId = "io.github.mrcook1e.TelegramAdwaita//sisyphus";
+        origin = "alt-hub-community";
+      }
+      {
+        appId = "org.luminusos.ZapTide";
+        origin = "luminus";
+      }
     ];
 
     overrides.global = {
