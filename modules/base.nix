@@ -122,6 +122,17 @@
     ];
   };
 
+  # ALT Hub's OCI authenticator needs a session bus even during system activation.
+  systemd.services.flatpak-managed-install =
+    { ... }:
+    {
+      config.path = [ pkgs.dbus ];
+      options.serviceConfig = lib.mkOption {
+        apply =
+          service: service // { ExecStart = "${pkgs.dbus}/bin/dbus-run-session -- ${service.ExecStart}"; };
+      };
+    };
+
   # Global flatpaks
   services.flatpak = {
     enable = true;
