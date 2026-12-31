@@ -1,7 +1,7 @@
 ---
 name: coder-kotlin
 description: "Writes, refactors, and fixes Kotlin code across many files with the edit, write, and bash tools and every skill on demand. Self-contained jobs only: it has no MCP servers, no web search, no codegraph, no ask_user_question, so the job text must carry all context it needs. It can however respond to you with questions, to which you can always respond back with more information to resume its job."
-model: opencode-go/deepseek-v4.1-flash
+model: qwen-token-plan-individual/deepseek-v4.1-flash-1214
 thinking: low
 tools: read, bash, edit, write, grep, find, ls, codemode
 skills: ponytail, ponytail-review

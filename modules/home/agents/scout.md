@@ -1,7 +1,7 @@
 ---
 name: scout
 description: "Read-only legwork for another agent: find where a symbol, config, or behavior lives, map a module's dependencies, scan for callers, and summarize a subsystem. Reports paths and line numbers, never edits code."
-model: opencode-go/deepseek-v4.1-flash
+model: qwen-token-plan-individual/deepseek-v4.1-flash-1214
 thinking: low
 tools: read, bash, grep, find, ls, codemode
 skills: []
