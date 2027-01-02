@@ -44,8 +44,8 @@ let
   codegraphJson = pkgs.writeText "pi-codegraph-enhanced.json" (
     builtins.toJSON (builtins.fromJSON (builtins.readFile ./pi-codegraph-enhanced.json))
   );
-  blackholeJson = pkgs.writeText "pi-blackhole-config.json" (
-    builtins.toJSON (builtins.fromJSON (builtins.readFile ./pi-blackhole/pi-blackhole-config.json))
+  billionContextJson = pkgs.writeText "billion-context.json" (
+    builtins.toJSON (builtins.fromJSON (builtins.readFile ./billion-context.json))
   );
   ponytailJson = pkgs.writeText "ponytail-config.json" (
     builtins.toJSON (builtins.fromJSON (builtins.readFile ./ponytail-config.json))
@@ -91,7 +91,7 @@ in
     piSeedConfig ${settingsJson} "$HOME/.config/pi/settings.json" 644
     piSeedConfig ${trustJson} "$HOME/.config/pi/trust.json" 600
     piSeedConfig ${codegraphJson} "$HOME/.config/pi/pi-codegraph-enhanced.json" 600
-    piSeedConfig ${blackholeJson} "$HOME/.config/pi/pi-blackhole/pi-blackhole-config.json" 600
+    piSeedConfig ${billionContextJson} "${config.xdg.configHome}/billion-context/billion-context.json" 600
     piSeedConfig ${ponytailJson} "${config.xdg.configHome}/ponytail/config.json" 644
 
     # Seed-only: the live file carries real API keys, the repo payload only
