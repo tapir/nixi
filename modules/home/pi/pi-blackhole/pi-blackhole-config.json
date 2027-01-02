@@ -7,8 +7,8 @@
   "skipForProviders": [],
   "observerModel": {
     "provider": "qwen-token-plan-individual",
-    "id": "qwen3.8-flash",
-    "thinking": "medium"
+    "id": "deepseek-v4.1-flash-1214",
+    "thinking": "low"
   },
   "observerFallbackModels": [
     {
@@ -19,8 +19,8 @@
   ],
   "reflectorModel": {
     "provider": "qwen-token-plan-individual",
-    "id": "qwen3.8-flash",
-    "thinking": "medium"
+    "id": "deepseek-v4.1-flash-1214",
+    "thinking": "low"
   },
   "reflectorFallbackModels": [
     {
@@ -31,8 +31,8 @@
   ],
   "dropperModel": {
     "provider": "qwen-token-plan-individual",
-    "id": "qwen3.8-flash",
-    "thinking": "medium"
+    "id": "deepseek-v4.1-flash-1214",
+    "thinking": "low"
   },
   "dropperFallbackModels": [
     {
@@ -46,7 +46,7 @@
   "showPreCompactionMessage": true,
   "retainedToolOutputMaxTokens": 20000,
   "recallResponseMaxChars": 48000,
-  "midRunCompaction": "off",
+  "midRunCompaction": "resume",
   "observeAfterTokens": 15000,
   "reflectAfterTokens": 25000,
   "compactAfterPreset": "default",
